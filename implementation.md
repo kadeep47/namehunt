@@ -226,7 +226,7 @@ def run_all_scrapers() -> list[dict]:
 
 ### 2.3 Normalizer (`normalizer/`)
 
-**Purpose:** Convert raw startup names into clean, domain-friendly strings and generate domain variations.
+**Purpose:** Convert raw startup names into clean, domain-friendly strings and generate direct domain candidates.
 
 #### Files
 
@@ -234,7 +234,7 @@ def run_all_scrapers() -> list[dict]:
 |------|------|
 | `normalizer/__init__.py` | Exports `normalize`, `generate_domains` |
 | `normalizer/clean.py` | Name-cleaning logic |
-| `normalizer/variations.py` | Domain-variation generator |
+| `normalizer/domains.py` | Direct domain generator |
 
 #### `normalize(name: str) → str`
 
@@ -248,26 +248,18 @@ Example: `"Vector Flow AI!"` → `"vectorflowai"`
 
 #### `generate_domains(normalized: str) → list[str]`
 
-Produces a list of candidate domains (as defined in `plan.md`):
+Produces only direct domain candidates (no prefix variations to keep inventory low):
 
 ```python
 def generate_domains(normalized: str) -> list[str]:
-    prefixes = ["", "get", "use", "try"]
     tlds = [".com", ".ai"]
-    domains = []
-    for prefix in prefixes:
-        for tld in tlds:
-            domains.append(f"{prefix}{normalized}{tld}")
-    return domains
+    return [f"{normalized}{tld}" for tld in tlds]
 ```
 
 Example output for `"vectorflow"`:
 
 ```
-vectorflow.com, vectorflow.ai,
-getvectorflow.com, getvectorflow.ai,
-usevectorflow.com, usevectorflow.ai,
-tryvectorflow.com, tryvectorflow.ai
+vectorflow.com, vectorflow.ai
 ```
 
 ---
@@ -351,11 +343,10 @@ Scoring breakdown:
 
 | Factor | Points | How |
 |--------|--------|-----|
-| `.com` available | +30 | Exact `name.com` in available list |
-| `.ai` available | +20 | Exact `name.ai` in available list |
+| `.com` available | +35 | Exact `name.com` in available list |
+| `.ai` available | +25 | Exact `name.ai` in available list |
 | Brand-domain mismatch | +25 (HIGH), +15 (MEDIUM), +5 (LOW) | From mismatch detector |
 | Name simplicity | +15 | len(name) ≤ 8 → +15, ≤12 → +10, else +5 |
-| Variation availability | +10 | ≥ 3 variations available |
 
 #### `analyze(startup: dict, domain_results: list[dict]) → dict`
 
@@ -401,7 +392,6 @@ Mismatch:  HIGH
 Available Domains:
   • vectorflow.com ✅
   • vectorflow.ai ✅
-  • getvectorflow.com ✅
 
 💡 Hint: Exact .com available — strong acquisition target.
 ```
@@ -515,7 +505,7 @@ if __name__ == "__main__":
 | From → To | Data Shape |
 |-----------|-----------|
 | Scraper → Normalizer | `{"name": str, "source_url": str, "current_domain": str \| None}` |
-| Normalizer → Domain Checker | `list[str]` (e.g. `["vectorflow.com", "getvectorflow.com", ...]`) |
+| Normalizer → Domain Checker | `list[str]` (e.g. `["vectorflow.com", "vectorflow.ai"]`) |
 | Domain Checker → Analyzer | `[{"domain": str, "available": bool}, ...]` |
 | Analyzer → Database | `{"startup_id": int, "score": int, "mismatch_level": str}` |
 | Database → Notifier | `{"name": str, "current_domain": str, "score": int, "available_domains": list}` |
@@ -583,8 +573,8 @@ Use **mocked HTTP responses** (`unittest.mock.patch`) — do not hit live APIs i
 | `test_remove_spaces` | `"My Startup"` | `"mystartup"` |
 | `test_remove_symbols` | `"AI.Tool!"` | `"aitool"` |
 | `test_empty_string` | `""` | `""` |
-| `test_generate_domains_count` | `"xyz"` | 8 domains (4 prefixes × 2 TLDs) |
-| `test_generate_domains_format` | `"abc"` | Contains `"abc.com"`, `"getabc.ai"`, etc. |
+| `test_generate_domains_count` | `"xyz"` | 2 domains (2 TLDs) |
+| `test_generate_domains_format` | `"abc"` | Contains `"abc.com"` and `"abc.ai"` |
 
 ---
 
