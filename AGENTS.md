@@ -22,3 +22,4 @@ A small, signal-driven domain discovery engine in Python: it scrapes early-stage
 3. Slack and Telegram tokens come from `.env` (git-ignored, loaded with python-dotenv); keep a `.env.example` with names only.
 4. Scrape politely: respect robots.txt and site terms, rate-limit, and prefer official APIs.
 5. Branch per change named `<type>/<YYYY-MM-DD>_main/<short-description>`, PR into `main`.
+6. Track everything in git (shared `guides/project-memory.md`): prompts in `docs/prompts/`, decisions and rejections in `docs/decisions.md`, every change and fix in `CHANGELOG.md`. Start from the last handoff; run `bash scripts/check-tracking.sh origin/main` before finishing.
