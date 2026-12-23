@@ -8,6 +8,7 @@ Newest first. Headings: Added, Changed, Fixed, Hotfix, Removed. Rejected ideas g
 - `.env.example` listing the environment variables the code reads.
 
 ### Fixed
+- CI: the branch name reaches `check-branch-name.sh` through an environment variable instead of being written into the shell command, so a crafted branch name can't run code. The check also accepts `master`, and `check-tracking.sh` is executable.
 - `README.md` listed sources (Indie Hackers, AngelList) and domain prefixes that the code does not have; it now says which are planned or left out.
 
 ## 2026-12-10
