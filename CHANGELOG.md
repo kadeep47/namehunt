@@ -1,0 +1,48 @@
+# Changelog
+
+Newest first. Headings: Added, Changed, Fixed, Hotfix, Removed. Rejected ideas go in `docs/decisions.md`.
+
+## 2026-12-23
+### Added
+- Tracking files and checks: prompt log, decision log, changelog, `GEMINI.md`, repo-check scripts, CI workflow and PR template.
+- `.env.example` listing the environment variables the code reads.
+
+## 2026-12-10
+### Added
+- `AGENTS.md` and `CLAUDE.md` with rules for AI agents.
+
+## 2026-03-21
+### Added
+- Initial commit, and `implementation.md`: build guide, testing strategy and checkpoints.
+
+## 2026-03-11
+### Added
+- `main.py` orchestrator and integration tests.
+
+## 2026-03-10
+### Added
+- Notifier: Telegram and Slack alerts.
+
+## 2026-03-09
+### Added
+- Database module: SQLite storage with duplicate handling.
+
+## 2026-03-08
+### Added
+- Analyzer: mismatch detection and scoring.
+
+## 2026-03-07
+### Added
+- Domain checker: WHOIS availability checks with rate limiting.
+
+## 2026-03-06
+### Added
+- Normalizer: name cleaning and domain generation.
+
+## 2026-03-05
+### Added
+- Scrapers for Hacker News, GitHub and BetaList.
+
+## 2026-03-03 to 2026-03-04
+### Added
+- Folder structure, project plan and README updates.
