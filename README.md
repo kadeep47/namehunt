@@ -23,9 +23,9 @@ Scrapes early-stage startup sources such as:
 
 * Hacker News (Show HN)
 * GitHub (repos/orgs)
-* Indie Hackers
-* AngelList
 * BetaList
+
+Planned, not built yet: Indie Hackers, AngelList.
 
 ---
 
@@ -44,8 +44,8 @@ Checks availability for:
 
 * startupname.com
 * startupname.ai
-* getstartupname.com
-* usestartupname.com
+
+Prefix variations (`getstartupname.com`, `usestartupname.com`) were left out to keep inventory low; see [docs/decisions.md](docs/decisions.md).
 
 ---
 

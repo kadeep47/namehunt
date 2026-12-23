@@ -18,3 +18,10 @@ Added the logs, checks, `.env.example`, the tracking rule in `AGENTS.md`, and de
 - **Not done:** The test suite was not run. `README.md` lists sources and domain prefixes that the code does not implement.
 - **Not verified:** the CI workflow has not run on GitHub. History from before today covers only what commits and files state.
 - **Next step:** review and merge the PR.
+
+## Review (2026-12-23, Claude Code, Opus 5.5)
+Reviewed and merged into the agent-rules branch at the owner's request ("review this and merge this if required. and make changes like specific to the project if required").
+- Fixed: `README.md` now matches the code (Indie Hackers and AngelList marked planned; prefix domains marked as left out).
+- Ran the test suite (result in the PR).
+- Not fixed here: a failed WHOIS lookup still counts as "available" (`domain_checker/checker.py`); that needs its own PR with a test.
+- Checked: no private data in the new public files.

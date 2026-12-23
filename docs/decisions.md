@@ -10,7 +10,7 @@ Append-only, newest first. Features added, changed, rejected or removed, pivots 
 ## 2026-03-06: Generate exact-match `.com` and `.ai` names only
 - **Status:** rejected
 - **Context:** `implementation.md`, `normalizer/domains.py`, commit `97ceb6e`. The rejected option is prefix variations such as `get…` and `use…`, listed in `plan.md`.
-- **Decision and why:** Keeps inventory low. `README.md` still lists the prefix variations.
+- **Decision and why:** Keeps inventory low. (`README.md` listed the prefix variations until 2026-12-23.)
 
 ## 2026-03-03: Purchases are approved by hand
 - **Status:** added
