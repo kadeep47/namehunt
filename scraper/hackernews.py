@@ -1,11 +1,10 @@
 """Hacker News 'Show HN' scraper — detects newly launched startups."""
 
 import logging
-from urllib.parse import urlparse
 
 import requests
 
-from scraper.base import BaseScraper
+from scraper.base import BaseScraper, extract_domain
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +37,7 @@ class HackerNewsScraper(BaseScraper):
                 continue
 
             url = hit.get("url") or ""
-            current_domain = self._extract_domain(url)
+            current_domain = extract_domain(url)
             source_url = f"https://news.ycombinator.com/item?id={hit.get('objectID', '')}"
 
             results.append({
@@ -76,18 +75,4 @@ class HackerNewsScraper(BaseScraper):
                 if name:
                     return name
 
-        return rest.strip()
-
-    @staticmethod
-    def _extract_domain(url: str) -> str | None:
-        """Extract the domain from a URL, or return None."""
-        if not url:
-            return None
-        try:
-            parsed = urlparse(url)
-            domain = parsed.netloc
-            if domain.startswith("www."):
-                domain = domain[4:]
-            return domain or None
-        except Exception:
-            return None
+        return rest

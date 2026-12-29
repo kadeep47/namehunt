@@ -100,7 +100,18 @@ namehunt/
 ├── analyzer/          # Score and evaluate opportunities
 ├── notifier/          # Send alerts (Telegram/Slack)
 ├── db/                # Store logs and results
+├── tests/             # Unit and integration tests (pytest)
 ├── main.py            # Entry point
+```
+
+## 🚀 Quick Start
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env   # optional: fill in Telegram / Slack credentials
+.venv/bin/pytest -q    # run tests (offline, mocked HTTP/WHOIS)
+.venv/bin/python main.py
 ```
 
 ---
