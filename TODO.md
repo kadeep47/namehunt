@@ -33,13 +33,37 @@ _No feature entries yet._
 Implementation work: building, fixing, cleaning up and improving what exists.
 One entry per piece of work, each with why, when and timeline as above.
 
-- [ ] **Codebase cleanup, tech-debt removal and optimisation** — clean up this
-  codebase end to end: remove dead code, duplication and accumulated technical
-  debt from past iterations; check that everything still works and is aligned
-  (build, tests, lint, docs vs behaviour); optimise for better and faster
-  running where it is safe to do so. Record what was changed and verified in
-  this file and `CHANGELOG.md`, tick this box, and only then merge the pull
-  request that introduced this task. Do not merge it before the cleanup is done.
+- [ ] **WHOIS lookup error handling** — stop treating failed WHOIS lookups as
+  available in `domain_checker/checker.py` (currently returns
+  `{"available": True}` on exception, which risks false-positive alerts).
+  - **Why:** network timeouts or rate-limit errors should not generate buy
+    alerts for taken domains.
+  - **When:** before relying on automated alerts in regular runs.
+  - **Timeline:** 1 small PR with updated unit tests.
+
+- [ ] **Notification metadata and delivery tracking** — compute or persist
+  `mismatch_level` before calling `send_notification()` in `main.py` (currently
+  alerts print `Mismatch: N/A` and `Hint: Review manually.`), and only call
+  `db.mark_notified()` when at least one channel succeeds.
+  - **Why:** alerts lose opportunity context and failed/unconfigured runs
+    permanently suppress future alerts for those startups.
+  - **When:** before relying on automated Slack/Telegram alerts.
+  - **Timeline:** 1 small PR with unit/integration tests.
+
+## Completed
+
+- [x] **Codebase cleanup, tech-debt removal and optimisation** (done
+  2026-12-29) — removed unused notification SDK dependencies
+  (`python-telegram-bot`, `slack-sdk`) from `requirements.txt`; extracted shared
+  `extract_domain()` helper into `scraper/base.py` to remove duplication between
+  `scraper/hackernews.py` and `scraper/github_scraper.py`; removed unused
+  imports/variables in `scraper/betalist.py`, `scraper/hackernews.py`, and
+  `tests/`; wrapped `main.py` DB usage in `try ... finally: db.close()`;
+  ignored `*.db`/`*.sqlite`/`*.sqlite3` in `.gitignore`; updated `README.md`
+  with `tests/` and Quick Start commands. Verified: `.venv/bin/pytest -q --cov`
+  passed after uninstalling the removed dependencies (78/78 tests, 97%
+  coverage); `check-branch-name.sh`, `check-large-files.sh`, and
+  `check-tracking.sh origin/main` pass.
   - **Why:** every idea here has gone through multiple iterations and changes
     without a dedicated cleanup pass, so debt and misalignment accumulate.
   - **When:** before the next feature iteration on this repo, or whenever an
