@@ -53,7 +53,7 @@ class TestAddStartup:
 class TestGetUnprocessed:
     def test_returns_unprocessed(self):
         db = _make_db()
-        sid = db.add_startup("Bar", "bar", "github")
+        db.add_startup("Bar", "bar", "github")
         unprocessed = db.get_unprocessed()
         assert len(unprocessed) == 1
         assert unprocessed[0]["normalized"] == "bar"

@@ -1,9 +1,6 @@
 """Tests for the scraper module."""
 
-import json
 from unittest.mock import patch, MagicMock
-
-import pytest
 
 from scraper.hackernews import HackerNewsScraper
 from scraper.github_scraper import GitHubScraper

@@ -1,6 +1,5 @@
 """Tests for the domain_checker module."""
 
-import time
 from unittest.mock import patch, MagicMock
 
 from domain_checker import check_domain, check_domains

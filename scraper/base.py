@@ -1,6 +1,20 @@
-"""Base scraper interface for all startup signal sources."""
+"""Base scraper interface and shared helpers for all startup signal sources."""
 
 from abc import ABC, abstractmethod
+from urllib.parse import urlparse
+
+
+def extract_domain(url: str) -> str | None:
+    """Extract the hostname (without a leading 'www.') from a URL, or return None."""
+    if not url:
+        return None
+    try:
+        domain = urlparse(url).netloc
+        if domain.startswith("www."):
+            domain = domain[4:]
+        return domain or None
+    except Exception:
+        return None
 
 
 class BaseScraper(ABC):

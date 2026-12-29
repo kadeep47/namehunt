@@ -1,7 +1,5 @@
 """Integration test — verifies the full pipeline with mocked external services."""
 
-from unittest.mock import patch, MagicMock
-
 from db.database import Database
 from normalizer import normalize, generate_domains
 from analyzer import analyze
@@ -65,6 +63,7 @@ class TestFullPipeline:
         for s in stored:
             domains = generate_domains(s["normalized"])
             results = mock_results[s["normalized"]]
+            assert [r["domain"] for r in results] == domains
             for r in results:
                 self.db.add_domain_check(s["id"], r["domain"], r["available"])
 

@@ -2,6 +2,17 @@
 
 Append-only, newest first. Features added, changed, rejected or removed, pivots and design choices. Read this before proposing a feature. To reverse a decision, add a new entry; don't edit the old one.
 
+## 2026-12-29: Keep WHOIS error handling and notification semantics out of the cleanup PR
+- **Status:** changed
+- **Context:** During the codebase cleanup pass (`TODO.md`), two real behavior bugs were confirmed: `domain_checker/checker.py` treats WHOIS exceptions as `"available": True` (tested explicitly by `test_whois_exception_means_available`), and `main.py` does not pass `mismatch_level` into `send_notification()` and marks startups notified even when all channels fail or are unconfigured.
+- **Decision and why:** Leave both behaviors unchanged in this behavior-preserving cleanup PR and track them as separate `TODO.md` entries. Mixing contract changes with dead-code removal makes review harder and alters existing test expectations.
+- **Revisit when:** Automated alerts are turned on for regular runs.
+
+## 2026-12-29: Remove unused notification SDK dependencies
+- **Status:** removed
+- **Context:** `requirements.txt` listed `python-telegram-bot>=20.0` and `slack-sdk>=3.23`, but `notifier/telegram.py` and `notifier/slack.py` call the Telegram Bot API and Slack webhook directly via `requests.post`. Neither SDK is imported anywhere in the repo or tests.
+- **Decision and why:** Remove both packages from `requirements.txt` to shrink install size and avoid unused dependency maintenance. Re-add only if we adopt SDK-only features (such as async bot handlers or Socket Mode).
+
 ## 2026-03-07: Check availability with WHOIS first; a registrar API later
 - **Status:** added
 - **Context:** `implementation.md` (domain checker), commit `ef02984`.

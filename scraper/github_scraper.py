@@ -1,12 +1,11 @@
 """GitHub scraper — detects trending repos and new organisations."""
 
 import logging
-from urllib.parse import urlparse
 
 import requests
 from bs4 import BeautifulSoup
 
-from scraper.base import BaseScraper
+from scraper.base import BaseScraper, extract_domain
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +50,7 @@ class GitHubScraper(BaseScraper):
             desc_link = article.select_one("a[href^='http']")
             if desc_link:
                 href = desc_link.get("href", "")
-                current_domain = self._extract_domain(href)
+                current_domain = extract_domain(href)
 
             results.append({
                 "name": name,
@@ -61,17 +60,3 @@ class GitHubScraper(BaseScraper):
             })
 
         return results
-
-    @staticmethod
-    def _extract_domain(url: str) -> str | None:
-        """Extract domain from a URL."""
-        if not url:
-            return None
-        try:
-            parsed = urlparse(url)
-            domain = parsed.netloc
-            if domain.startswith("www."):
-                domain = domain[4:]
-            return domain or None
-        except Exception:
-            return None

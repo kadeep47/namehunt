@@ -2,6 +2,19 @@
 
 Newest first. Headings: Added, Changed, Fixed, Hotfix, Removed. Rejected ideas go in `docs/decisions.md`.
 
+## 2026-12-29
+### Changed
+- Extracted shared `extract_domain()` helper into `scraper/base.py` and reused it in `scraper/hackernews.py` and `scraper/github_scraper.py`.
+- Wrapped `main.py` database usage in `try ... finally: db.close()` so the SQLite connection is always closed on exit or error.
+- Updated `tests/test_integration.py` to assert `generate_domains()` matches mocked domain results.
+- Added `*.db`, `*.sqlite`, and `*.sqlite3` to `.gitignore` so local SQLite files are not committed.
+- Updated `README.md` with `tests/` in the project structure and a Quick Start section matching `AGENTS.md`.
+- Ticked and moved the codebase cleanup task to `## Completed` in `TODO.md`, and logged two follow-up bugs found during review (WHOIS error handling and notification `mismatch_level`/delivery tracking).
+
+### Removed
+- Unused `python-telegram-bot` and `slack-sdk` dependencies from `requirements.txt` (notifiers call the HTTP endpoints directly with `requests`).
+- Unused imports and redundant code in `scraper/betalist.py`, `scraper/hackernews.py`, `tests/test_scraper.py`, `tests/test_domain_checker.py`, `tests/test_integration.py`, and `tests/test_database.py`.
+
 ## 2026-12-23
 ### Added
 - Tracking files and checks: prompt log, decision log, changelog, `GEMINI.md`, repo-check scripts, CI workflow and PR template.
